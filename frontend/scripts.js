@@ -290,6 +290,10 @@ function printProducts(products) {
                         <li class="li_description"><span class="card_header">Description: </span><span class="card_info">${product.description}</span></li>
                     </ul>
                 </div>
+                <div class="card_container_button">
+                    <div class="card_button"><a href="javascript:void(0)">Add to cart</a></div>
+                    <div class="card_button2"><a href="javascript:void(0)">See product</a></div>
+                </div>
             </div>
             `
         }
