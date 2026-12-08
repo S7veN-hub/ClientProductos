@@ -27,7 +27,15 @@ window.addEventListener('load', () => {
 
 document.addEventListener('click', event => {
     if (event.target.matches('.card_button a') && event.target.dataset.productId) {
-        shopping_cart.addingProductToCart(event.target.dataset.productId)
+        if (event.target.dataset.action === 'add-to-cart') {
+            shopping_cart.addingProductToCart(event.target.dataset.productId)
+            const cardButton = event.target.parentElement;
+            cardButton.innerHTML = `<a href="javascript:void(0)" data-action="remove-from-cart" data-product-id ="${event.target.dataset.productId}">Remove from cart</a>`
+        } else if (event.target.dataset.action === 'remove-from-cart') {
+            shopping_cart.removeProductFromCart(event.target.dataset.productId)
+            const cardButton = event.target.parentElement;
+            cardButton.innerHTML = `<a href="javascript:void(0)" data-action="add-to-cart" data-product-id ="${event.target.dataset.productId}">Add to cart</a>`
+        }
     }
 })
 
@@ -291,6 +299,18 @@ function checkShoppingCartIcon() {
     }
 }
 
+function checkProductInShoppingCartIcon(productId) {
+    console.log('flag')
+    if (localStorage.getItem('productIdListToAddCart') && JSON.parse(localStorage.getItem('productIdListToAddCart')).length > 0) {
+        const productIdListToAddCart = JSON.parse(localStorage.getItem('productIdListToAddCart'))
+        if (productIdListToAddCart.includes(productId)) {
+            return true
+        } else {
+            return false
+        }
+    }
+}
+
 function printProducts(products) {
     let innerHTML = ''
     let cardContainer = document.querySelector('#main_card_section_container')
@@ -312,7 +332,7 @@ function printProducts(products) {
                     </ul>
                 </div>
                 <div class="card_container_button">
-                    <div class="card_button"><a href="javascript:void(0)" data-product-id="${product.product_id}">Add to cart</a></div>
+                    <div class="card_button"><a href="javascript:void(0)" data-action="add-to-cart" data-product-id ="${product.product_id}">Add to cart</a></div>
                     <div class="card_button2"><a href="javascript:void(0)">See product</a></div>
                 </div>
             </div>
@@ -321,6 +341,11 @@ function printProducts(products) {
         cardContainer.innerHTML = innerHTML
     }
 }
+
+                    /* ${checkProductInShoppingCartIcon(product.product_id) ? 
+                        `<div class="card_button"><a href="javascript:void(0)" data-action="add-to-cart" data-product-id ="${product.product_id}">Add to cart</a></div>` :
+                        `<div class="card_button"><a href="javascript:void(0)" data-action="remove-from-cart" data-product-id ="${product.product_id}">Remove from cart</a></div>`
+                    } */
 
 function printHistoryProducts(products) {
     let innerHTML = ''
