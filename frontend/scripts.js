@@ -1,4 +1,5 @@
 import config from './config.js'
+import shopping_cart from './shopping_cart.js'
 let globalNumberPage = 1
 let globalHistoryNumberPage = 1
 window.addEventListener('load', () => {
@@ -12,13 +13,21 @@ window.addEventListener('load', () => {
             break
         case 'login':
             checkUserLoginIcon()
+            checkShoppingCartIcon()
             break
         case 'register':
             checkUserLoginIcon()
+            checkShoppingCartIcon()
             break
         case 'menu_login':
             checkMenuLogin()
             break
+    }
+})
+
+document.addEventListener('click', event => {
+    if (event.target.matches('.card_button a') && event.target.dataset.productId) {
+        shopping_cart.addingProductToCart(event.target.dataset.productId)
     }
 })
 
@@ -205,6 +214,7 @@ function retrievingProductHistory() {
 }
 
 async function getProducts(numberPage) {
+    checkShoppingCartIcon()
     await checkUserLoginIcon()
     const result = await fetch(config.apiUrl + '/products' + '?numberPage=' + numberPage, {
         method: 'GET',
@@ -221,6 +231,7 @@ async function getProducts(numberPage) {
 }
 
 async function getProductsByName(productName, numberPage) {
+    checkShoppingCartIcon()
     await checkUserLoginIcon()
     const result = await fetch(config.apiUrl + '/products' + '/search_product' + '?product_name=' + productName + '&numberPage=' + numberPage, {
         method: 'GET',
@@ -237,6 +248,7 @@ async function getProductsByName(productName, numberPage) {
 }
 
 async function getProductHistory(numberPage) {
+    checkShoppingCartIcon()
     const userData = await checkUserLoginIcon()
     if (userData.isSuccess === false) return null
     const result = await fetch(config.apiUrl + '/products' + '/get_product_history' + `/${userData.data[0].user_id}` + '?numberPage=' + numberPage, {
@@ -254,7 +266,7 @@ async function getProductHistory(numberPage) {
 }
 
 async function checkUserLoginIcon() {
-    const userLoginIcon = document.querySelector('.menu_login_container .menu_login i')
+    const userLoginIcon = document.querySelector('.menu_item_container .menu_login i')
     const userResult = await fetch(config.apiUrl + '/checking_permission' + '/check_user', {
         method: 'GET',
         credentials: 'include'
@@ -268,6 +280,15 @@ async function checkUserLoginIcon() {
         }
     }
     return userData
+}
+
+function checkShoppingCartIcon() {
+    const shoppingCartIcon = document.querySelector('.menu_item_container .menu_cart i')
+    if (localStorage.getItem('productIdListToAddCart') && JSON.parse(localStorage.getItem('productIdListToAddCart')).length > 0) {
+        shoppingCartIcon.className = 'fa-solid fa-cart-shopping color_notification'
+    } else {
+        shoppingCartIcon.className = 'fa-solid fa-cart-shopping'
+    }
 }
 
 function printProducts(products) {
@@ -291,7 +312,7 @@ function printProducts(products) {
                     </ul>
                 </div>
                 <div class="card_container_button">
-                    <div class="card_button"><a href="javascript:void(0)">Add to cart</a></div>
+                    <div class="card_button"><a href="javascript:void(0)" data-product-id="${product.product_id}">Add to cart</a></div>
                     <div class="card_button2"><a href="javascript:void(0)">See product</a></div>
                 </div>
             </div>
@@ -353,6 +374,7 @@ function checkPagination(numberPage, data) {
 }
 
 async function checkMenuLogin() {
+    checkShoppingCartIcon()
     const userData = await checkUserLoginIcon()
     if (userData.isSuccess) {
         const cardLoginConainerH2 = document.querySelector('.card_login_container_info h2')

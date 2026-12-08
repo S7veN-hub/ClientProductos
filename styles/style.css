@@ -11,6 +11,11 @@
     --color-white: rgb(227, 253, 222);
     --color-grey: rgb(158, 176, 155);
     --color-green-cream: rgb(205, 255, 195);
+    --color-yellow-notification: rgb(189, 155, 30);
+}
+
+.color_notification {
+    color: var(--color-yellow-notification);
 }
 
 .nav_menu_container {
@@ -62,7 +67,7 @@
     height: 25px;
 }
 
-.main_section, .main_section_history {
+.main_section, .main_section_history, .main_section_shopping_cart {
     min-height: 80vh;
     padding-top: 20px;
 }
