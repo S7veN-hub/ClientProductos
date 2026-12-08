@@ -342,11 +342,6 @@ function printProducts(products) {
     }
 }
 
-                    /* ${checkProductInShoppingCartIcon(product.product_id) ? 
-                        `<div class="card_button"><a href="javascript:void(0)" data-action="add-to-cart" data-product-id ="${product.product_id}">Add to cart</a></div>` :
-                        `<div class="card_button"><a href="javascript:void(0)" data-action="remove-from-cart" data-product-id ="${product.product_id}">Remove from cart</a></div>`
-                    } */
-
 function printHistoryProducts(products) {
     let innerHTML = ''
     let cardContainer = document.querySelector('#main_card_section_container_history')
