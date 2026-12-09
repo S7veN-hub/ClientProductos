@@ -22,6 +22,10 @@ window.addEventListener('load', () => {
         case 'menu_login':
             checkMenuLogin()
             break
+        case 'shopping_cart':
+            checkShoppingCartIcon()
+            checkUserLoginIcon()
+            break
     }
 })
 
@@ -300,15 +304,13 @@ function checkShoppingCartIcon() {
 }
 
 function checkProductInShoppingCartIcon(productId) {
-    console.log('flag')
     if (localStorage.getItem('productIdListToAddCart') && JSON.parse(localStorage.getItem('productIdListToAddCart')).length > 0) {
         const productIdListToAddCart = JSON.parse(localStorage.getItem('productIdListToAddCart'))
-        if (productIdListToAddCart.includes(productId)) {
+        if (productIdListToAddCart.includes(productId.toString())) {
             return true
-        } else {
-            return false
         }
     }
+    return false
 }
 
 function printProducts(products) {
@@ -317,26 +319,49 @@ function printProducts(products) {
     if (cardContainer && products) {
         innerHTML = products.length === 0 ? "There are no products to show" : ""
         for (const product of products) {
-            innerHTML += `
-            <div class="card_container">
-                <div class="card_container_image">
-                    <img src="${config.apiUrl}${product.image}" alt="${product.name}">
+            if (checkProductInShoppingCartIcon(product.product_id)) {
+                innerHTML += `
+                <div class="card_container">
+                    <div class="card_container_image">
+                        <img src="${config.apiUrl}${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="card_container_info">
+                        <ul>
+                            <li class="li_name"><span class="card_header">Name: </span><span class="card_info">${product.name}</span></li>
+                            <li class="li_price"><span class="card_header">Price: </span><span class="card_info">${product.price}${config.currencyMap.get(product.currency)}</span></li>
+                            <li class="li_discount"><span class="card_header">Discount: </span><span class="card_info">${product.discount > 0 ? `${product.discount}%` : config.discountDefault}</span></li>
+                            <li class="li_stock"><span class="card_header">Stock: </span><span class="card_info">${product.stock}</span></li>
+                            <li class="li_description"><span class="card_header">Description: </span><span class="card_info">${product.description}</span></li>
+                        </ul>
+                    </div>
+                    <div class="card_container_button">
+                        <div class="card_button"><a href="javascript:void(0)" data-action="remove-from-cart" data-product-id ="${product.product_id}">Remove from cart</a></div>
+                        <div class="card_button2"><a href="javascript:void(0)">See product</a></div>
+                    </div>
                 </div>
-                <div class="card_container_info">
-                    <ul>
-                        <li class="li_name"><span class="card_header">Name: </span><span class="card_info">${product.name}</span></li>
-                        <li class="li_price"><span class="card_header">Price: </span><span class="card_info">${product.price}${config.currencyMap.get(product.currency)}</span></li>
-                        <li class="li_discount"><span class="card_header">Discount: </span><span class="card_info">${product.discount > 0 ? `${product.discount}%` : config.discountDefault}</span></li>
-                        <li class="li_stock"><span class="card_header">Stock: </span><span class="card_info">${product.stock}</span></li>
-                        <li class="li_description"><span class="card_header">Description: </span><span class="card_info">${product.description}</span></li>
-                    </ul>
+                `
+            } else {
+                innerHTML += `
+                <div class="card_container">
+                    <div class="card_container_image">
+                        <img src="${config.apiUrl}${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="card_container_info">
+                        <ul>
+                            <li class="li_name"><span class="card_header">Name: </span><span class="card_info">${product.name}</span></li>
+                            <li class="li_price"><span class="card_header">Price: </span><span class="card_info">${product.price}${config.currencyMap.get(product.currency)}</span></li>
+                            <li class="li_discount"><span class="card_header">Discount: </span><span class="card_info">${product.discount > 0 ? `${product.discount}%` : config.discountDefault}</span></li>
+                            <li class="li_stock"><span class="card_header">Stock: </span><span class="card_info">${product.stock}</span></li>
+                            <li class="li_description"><span class="card_header">Description: </span><span class="card_info">${product.description}</span></li>
+                        </ul>
+                    </div>
+                    <div class="card_container_button">
+                        <div class="card_button"><a href="javascript:void(0)" data-action="add-to-cart" data-product-id ="${product.product_id}">Add to cart</a></div>
+                        <div class="card_button2"><a href="javascript:void(0)">See product</a></div>
+                    </div>
                 </div>
-                <div class="card_container_button">
-                    <div class="card_button"><a href="javascript:void(0)" data-action="add-to-cart" data-product-id ="${product.product_id}">Add to cart</a></div>
-                    <div class="card_button2"><a href="javascript:void(0)">See product</a></div>
-                </div>
-            </div>
-            `
+                `
+            }
         }
         cardContainer.innerHTML = innerHTML
     }
