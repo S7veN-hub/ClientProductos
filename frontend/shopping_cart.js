@@ -1,4 +1,15 @@
+import config from "./config"
+
 let productIdListToAddCart = JSON.parse(localStorage.getItem('productIdListToAddCart')) || []
+
+document.addEventListener('click', event => {
+    if (event.target.matches('#item_counter_button')) {
+        let itemCounterContainer = event.target.parentElement
+        let action = event.target.dataset.action
+        let productId = event.target.dataset.productId
+        updatingQuantityValueCard(itemCounterContainer, action, productId)
+    }
+})
 
 function addingProductToCart(productId) {
     if (!productIdListToAddCart.includes(productId)) {
@@ -21,4 +32,94 @@ function removeProductFromCart(productId) {
     }
 }
 
-export default { addingProductToCart, removeProductFromCart }
+async function getProductsForCart() {
+    if (localStorage.getItem('productIdListToAddCart') && JSON.parse(localStorage.getItem('productIdListToAddCart')).length > 0) {
+        const productIdList = JSON.parse(localStorage.getItem('productIdListToAddCart'))
+        const response = await fetch(config.apiUrl + '/products/get_products_to_cart', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ productIdList })
+        })
+        const data = await response.json()
+        if (data.isSuccess) {
+            printProductsInCart(data.data)
+        }
+    }
+}
+
+function printProductsInCart(products) {
+    let innerHTML = ''
+    let cardShoppingCartContainer = document.querySelector('.cards_shopping_cart_section')
+    if (cardShoppingCartContainer && products) {
+        innerHTML = products.length === 0 ? 'There are no products in the cart' : ''
+        for (const product of products) {
+            let auxQuantity = checkingQuantityValueCardInMapStorage(product.product_id)
+            innerHTML += `
+            <div class="card_shopping_cart_container">
+                <div class="card_shopping_cart_item card_shopping_cart_item_img">
+                    <img src="${config.apiUrl}${product.image}" alt="${product.name}">
+                </div>
+                <div class="card_shopping_cart_item card_shopping_cart_item_body">
+                    <p>${product.name}</p>
+                </div>
+                <div class="card_shopping_cart_item card_shopping_cart_item_counter">
+                    <div class="item_counter_container">
+                        <div class="item_counter_button" data-product-id="${product.product_id}" data-action="decrease-quantity" id="item_counter_button_minus">-</div>
+                        <div class="item_counter_value" id="item_counter_value">${auxQuantity}</div>
+                        <div class="item_counter_button" data-product-id="${product.product_id}" data-action="increase-quantity" id="item_counter_button_plus">+</div>
+                    </div>
+                </div>
+            </div>
+            `
+        }
+    }
+}
+
+function checkingQuantityValueCardInMapStorage(productId) {
+    let auxQuantity = 1
+    if (localStorage.getItem('productIdMapQuantity') && JSON.parse(localStorage.getItem('productIdMapQuantity'))) {
+        if (JSON.parse(localStorage.getItem('productIdMapQuantity')).getItem(productId)) {
+            auxQuantity = JSON.parse(localStorage.getItem('productIdMapQuantity')).getItem(productId)
+        } else {
+            let existingProcuctIdMapQuantity = JSON.parse(localStorage.getItem('productIdMapQuantity'))
+            existingProcuctIdMapQuantity.setItem(productId, 1)
+            localStorage.setItem('productIdMapQuantity', JSON.stringify(existingProcuctIdMapQuantity))
+        }
+    } else {
+        let productIdMapQuantity = new Map()
+        productIdMapQuantity.set(productId, 1)
+        localStorage.setItem('productIdMapQuantity', JSON.stringify(productIdMapQuantity))
+    }
+    return auxQuantity
+}
+
+function updatingQuantityValueCard(element, action, productId) {
+    let itemCounterValueElement = null;
+    for (const child of element.children) {
+        if (child.id === 'item_counter_value') {
+            itemCounterValueElement = child;
+        }
+    }
+    if (itemCounterValueElement) {
+        let currentValue = parseInt(itemCounterValueElement.textContent);
+        if (action === 'increase-quantity') {
+            currentValue++;
+        } else if (action === 'decrease-quantity' && currentValue > 1) {
+            currentValue--;
+        }
+        updatingQuantityValueInMapStorage(productId, currentValue);
+        itemCounterValueElement.textContent = currentValue;
+    }
+}
+
+function updatingQuantityValueInMapStorage(productId, newValue) {
+    if (localStorage.getItem('productIdMapQuantity') && JSON.parse(localStorage.getItem('productIdMapQuantity')) && JSON.parse(localStorage.getItem('productIdMapQuantity')).getItem(productId)) {
+        let existingProcuctIdMapQuantity = JSON.parse(localStorage.getItem('productIdMapQuantity'))
+        existingProcuctIdMapQuantity.setItem(productId, newValue)
+        localStorage.setItem('productIdMapQuantity', JSON.stringify(existingProcuctIdMapQuantity))
+    }
+}
+
+export default { addingProductToCart, removeProductFromCart, getProductsForCart }

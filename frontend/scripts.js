@@ -25,6 +25,7 @@ window.addEventListener('load', () => {
         case 'shopping_cart':
             checkShoppingCartIcon()
             checkUserLoginIcon()
+            // shopping_cart.getProductsForCart()
             break
     }
 })
@@ -33,11 +34,11 @@ document.addEventListener('click', event => {
     if (event.target.matches('.card_button a') && event.target.dataset.productId) {
         if (event.target.dataset.action === 'add-to-cart') {
             shopping_cart.addingProductToCart(event.target.dataset.productId)
-            const cardButton = event.target.parentElement;
+            let cardButton = event.target.parentElement
             cardButton.innerHTML = `<a href="javascript:void(0)" data-action="remove-from-cart" data-product-id ="${event.target.dataset.productId}">Remove from cart</a>`
         } else if (event.target.dataset.action === 'remove-from-cart') {
             shopping_cart.removeProductFromCart(event.target.dataset.productId)
-            const cardButton = event.target.parentElement;
+            let cardButton = event.target.parentElement
             cardButton.innerHTML = `<a href="javascript:void(0)" data-action="add-to-cart" data-product-id ="${event.target.dataset.productId}">Add to cart</a>`
         }
     }

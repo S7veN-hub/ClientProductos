@@ -169,6 +169,7 @@
     display: flex;
     flex-flow: row nowrap;
     justify-content: flex-start;
+    padding: 10px 0 10px 0;
 }
 
 .card_shopping_cart_item_img {
