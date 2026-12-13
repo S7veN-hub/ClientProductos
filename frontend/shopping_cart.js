@@ -142,6 +142,9 @@ function removeProductFromProductStorageForCart(productId) {
     if (productIdListToAddCart.indexOf(productId) != -1) {
         removeProductFromCart(productId)
     }
+    if (!localStorage.getItem('productIdListToAddCart') && !localStorage.getItem('productIdMapQuantity')) {
+        getProductsForCart()
+    }
 }
 
 export default { addingProductToCart, removeProductFromCart, getProductsForCart }
