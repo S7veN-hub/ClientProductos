@@ -49,6 +49,10 @@ async function getProductsForCart() {
         if (data.isSuccess) {
             printProductsInCart(data.data)
         }
+    } else {
+        let innerHTML = 'There are no products in the cart'
+        let cardShoppingCartContainer = document.querySelector('.cards_shopping_cart_section')
+        cardShoppingCartContainer.innerHTML = innerHTML
     }
 }
 
@@ -78,6 +82,7 @@ function printProductsInCart(products) {
             </div>
             `
         }
+        cardShoppingCartContainer.innerHTML = innerHTML
     }
 }
 
