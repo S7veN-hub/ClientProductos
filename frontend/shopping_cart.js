@@ -8,6 +8,8 @@ document.addEventListener('click', event => {
         let action = event.target.dataset.action
         let productId = event.target.dataset.productId
         updatingQuantityValueCard(itemCounterContainer, action, productId)
+    } else if (event.target.matches('#item_counter_button_delete')) {
+        removeProductFromProductStorageForCart(event.target.dataset.productId)
     }
 })
 
@@ -24,6 +26,7 @@ function removeProductFromCart(productId) {
     const index = productIdListToAddCart.indexOf(productId)
     if (index > -1) {
         productIdListToAddCart.splice(index, 1)
+        localStorage.setItem('productIdListToAddCart', JSON.stringify(productIdListToAddCart))
     }
     if (productIdListToAddCart.length === 0) {
         localStorage.removeItem('productIdListToAddCart')
@@ -69,6 +72,7 @@ function printProductsInCart(products) {
                         <div class="item_counter_button" data-product-id="${product.product_id}" data-action="decrease-quantity" id="item_counter_button_minus">-</div>
                         <div class="item_counter_value" id="item_counter_value">${auxQuantity}</div>
                         <div class="item_counter_button" data-product-id="${product.product_id}" data-action="increase-quantity" id="item_counter_button_plus">+</div>
+                        <div class="item_counter_button_delete" data-product-id="${product.product_id}" id="item_counter_button_delete">Delete</div>
                     </div>
                 </div>
             </div>
@@ -119,6 +123,19 @@ function updatingQuantityValueInMapStorage(productId, newValue) {
         let existingProcuctIdMapQuantity = JSON.parse(localStorage.getItem('productIdMapQuantity'))
         existingProcuctIdMapQuantity.setItem(productId, newValue)
         localStorage.setItem('productIdMapQuantity', JSON.stringify(existingProcuctIdMapQuantity))
+    }
+}
+
+function removeProductFromProductStorageForCart(productId) {
+    if (localStorage.getItem('productIdMapQuantity') && JSON.parse(localStorage.getItem('productIdMapQuantity')) && JSON.parse(localStorage.getItem('productIdMapQuantity')).getItem(productId)) {
+        let existingProcuctIdMapQuantity = JSON.parse(localStorage.getItem('productIdMapQuantity'))
+        existingProcuctIdMapQuantity.removeItem(productId)
+        if (existingProcuctIdMapQuantity.size == 0) {
+            localStorage.removeItem('productIdMapQuantity')
+        }
+    }
+    if (productIdListToAddCart.indexOf(productId) != -1) {
+        removeProductFromCart(productId)
     }
 }
 

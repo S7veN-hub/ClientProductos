@@ -304,7 +304,7 @@ function checkShoppingCartIcon() {
     }
 }
 
-function checkProductInShoppingCartIcon(productId) {
+function checkProductInShoppingCartList(productId) {
     if (localStorage.getItem('productIdListToAddCart') && JSON.parse(localStorage.getItem('productIdListToAddCart')).length > 0) {
         const productIdListToAddCart = JSON.parse(localStorage.getItem('productIdListToAddCart'))
         if (productIdListToAddCart.includes(productId.toString())) {
@@ -320,7 +320,7 @@ function printProducts(products) {
     if (cardContainer && products) {
         innerHTML = products.length === 0 ? "There are no products to show" : ""
         for (const product of products) {
-            if (checkProductInShoppingCartIcon(product.product_id)) {
+            if (checkProductInShoppingCartList(product.product_id)) {
                 innerHTML += `
                 <div class="card_container">
                     <div class="card_container_image">
