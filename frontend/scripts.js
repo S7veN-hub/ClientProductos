@@ -25,7 +25,7 @@ window.addEventListener('load', () => {
         case 'shopping_cart':
             checkShoppingCartIcon()
             checkUserLoginIcon()
-            // shopping_cart.getProductsForCart()
+            shopping_cart.getProductsForCart()
             break
     }
 })

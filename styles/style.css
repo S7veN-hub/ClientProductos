@@ -153,6 +153,10 @@
     justify-content: flex-start;
 }
 
+.cards_section_container_history .no_purchase_history_message {
+    padding: 0 0 0 15px;
+}
+
 .main_section_shopping_cart {
     display: flex;
     flex-flow: row nowrap;

@@ -23,9 +23,21 @@ function addingProductToCart(productId) {
 }
 
 function removeProductFromCart(productId) {
-    const index = productIdListToAddCart.indexOf(productId)
+    if (localStorage.getItem('productIdMapQuantity') && JSON.parse(localStorage.getItem('productIdMapQuantity'))) {
+        let auxMap = new Map(JSON.parse(localStorage.getItem('productIdMapQuantity')))
+        if (auxMap.get(parseInt(productId))) {
+            let existingProcuctIdMapQuantity = auxMap;
+            existingProcuctIdMapQuantity.delete(parseInt(productId))
+            localStorage.setItem('productIdMapQuantity', JSON.stringify(Array.from(existingProcuctIdMapQuantity)))
+            existingProcuctIdMapQuantity = new Map(JSON.parse(localStorage.getItem('productIdMapQuantity')))
+            if (existingProcuctIdMapQuantity.size == 0) {
+                localStorage.removeItem('productIdMapQuantity')
+            }
+        }
+    }
+    const index = productIdListToAddCart.indexOf(productId);
     if (index > -1) {
-        productIdListToAddCart.splice(index, 1)
+        productIdListToAddCart.splice(index, 1);
         localStorage.setItem('productIdListToAddCart', JSON.stringify(productIdListToAddCart))
     }
     if (productIdListToAddCart.length === 0) {
@@ -89,17 +101,18 @@ function printProductsInCart(products) {
 function checkingQuantityValueCardInMapStorage(productId) {
     let auxQuantity = 1
     if (localStorage.getItem('productIdMapQuantity') && JSON.parse(localStorage.getItem('productIdMapQuantity'))) {
-        if (JSON.parse(localStorage.getItem('productIdMapQuantity')).getItem(productId)) {
-            auxQuantity = JSON.parse(localStorage.getItem('productIdMapQuantity')).getItem(productId)
+        let auxMap = new Map(JSON.parse(localStorage.getItem('productIdMapQuantity')))
+        if (auxMap.get(parseInt(productId))) {
+            auxQuantity = auxMap.get(parseInt(productId))
         } else {
-            let existingProcuctIdMapQuantity = JSON.parse(localStorage.getItem('productIdMapQuantity'))
-            existingProcuctIdMapQuantity.setItem(productId, 1)
-            localStorage.setItem('productIdMapQuantity', JSON.stringify(existingProcuctIdMapQuantity))
+            let existingProcuctIdMapQuantity = auxMap
+            existingProcuctIdMapQuantity.set(productId, 1)
+            localStorage.setItem('productIdMapQuantity', JSON.stringify(Array.from(existingProcuctIdMapQuantity)))
         }
     } else {
         let productIdMapQuantity = new Map()
         productIdMapQuantity.set(productId, 1)
-        localStorage.setItem('productIdMapQuantity', JSON.stringify(productIdMapQuantity))
+        localStorage.setItem('productIdMapQuantity', JSON.stringify(Array.from(productIdMapQuantity)))
     }
     return auxQuantity
 }
@@ -124,27 +137,21 @@ function updatingQuantityValueCard(element, action, productId) {
 }
 
 function updatingQuantityValueInMapStorage(productId, newValue) {
-    if (localStorage.getItem('productIdMapQuantity') && JSON.parse(localStorage.getItem('productIdMapQuantity')) && JSON.parse(localStorage.getItem('productIdMapQuantity')).getItem(productId)) {
-        let existingProcuctIdMapQuantity = JSON.parse(localStorage.getItem('productIdMapQuantity'))
-        existingProcuctIdMapQuantity.setItem(productId, newValue)
-        localStorage.setItem('productIdMapQuantity', JSON.stringify(existingProcuctIdMapQuantity))
+    if (localStorage.getItem('productIdMapQuantity') && JSON.parse(localStorage.getItem('productIdMapQuantity'))) {
+        let auxMap = new Map(JSON.parse(localStorage.getItem('productIdMapQuantity')))
+        if (auxMap.get(parseInt(productId))) {
+            let existingProcuctIdMapQuantity = auxMap
+            existingProcuctIdMapQuantity.set(productId, newValue)
+            localStorage.setItem('productIdMapQuantity', JSON.stringify(Array.from(existingProcuctIdMapQuantity)))
+        }
     }
 }
 
 function removeProductFromProductStorageForCart(productId) {
-    if (localStorage.getItem('productIdMapQuantity') && JSON.parse(localStorage.getItem('productIdMapQuantity')) && JSON.parse(localStorage.getItem('productIdMapQuantity')).getItem(productId)) {
-        let existingProcuctIdMapQuantity = JSON.parse(localStorage.getItem('productIdMapQuantity'))
-        existingProcuctIdMapQuantity.removeItem(productId)
-        if (existingProcuctIdMapQuantity.size == 0) {
-            localStorage.removeItem('productIdMapQuantity')
-        }
-    }
     if (productIdListToAddCart.indexOf(productId) != -1) {
         removeProductFromCart(productId)
     }
-    if (!localStorage.getItem('productIdListToAddCart') && !localStorage.getItem('productIdMapQuantity')) {
-        getProductsForCart()
-    }
+    getProductsForCart()
 }
 
 export default { addingProductToCart, removeProductFromCart, getProductsForCart }
