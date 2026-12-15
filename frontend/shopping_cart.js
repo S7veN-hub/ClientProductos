@@ -3,10 +3,10 @@ import config from "./config.js"
 let productIdListToAddCart = JSON.parse(localStorage.getItem('productIdListToAddCart')) || []
 
 document.addEventListener('click', event => {
-    if (event.target.matches('#item_counter_button')) {
+    if (event.target.matches('.item_counter_button')) {
         let itemCounterContainer = event.target.parentElement
         let action = event.target.dataset.action
-        let productId = event.target.dataset.productId
+        let productId = event.target.dataset.productId;
         updatingQuantityValueCard(itemCounterContainer, action, productId)
     } else if (event.target.matches('#item_counter_button_delete')) {
         removeProductFromProductStorageForCart(event.target.dataset.productId)
@@ -125,12 +125,12 @@ function updatingQuantityValueCard(element, action, productId) {
         }
     }
     if (itemCounterValueElement) {
-        let currentValue = parseInt(itemCounterValueElement.textContent);
+        let currentValue = parseInt(itemCounterValueElement.textContent);console.log('currentValue: ' + currentValue)
         if (action === 'increase-quantity') {
             currentValue++;
         } else if (action === 'decrease-quantity' && currentValue > 1) {
             currentValue--;
-        }
+        }console.log('currentValue2: ' + currentValue)
         updatingQuantityValueInMapStorage(productId, currentValue);
         itemCounterValueElement.textContent = currentValue;
     }
@@ -138,11 +138,14 @@ function updatingQuantityValueCard(element, action, productId) {
 
 function updatingQuantityValueInMapStorage(productId, newValue) {
     if (localStorage.getItem('productIdMapQuantity') && JSON.parse(localStorage.getItem('productIdMapQuantity'))) {
-        let auxMap = new Map(JSON.parse(localStorage.getItem('productIdMapQuantity')))
+        let auxMap = new Map(JSON.parse(localStorage.getItem('productIdMapQuantity')));
         if (auxMap.get(parseInt(productId))) {
             let existingProcuctIdMapQuantity = auxMap
-            existingProcuctIdMapQuantity.set(productId, newValue)
+            existingProcuctIdMapQuantity.delete(parseInt(productId))
             localStorage.setItem('productIdMapQuantity', JSON.stringify(Array.from(existingProcuctIdMapQuantity)))
+            let newExistingProcuctIdMapQuantity = new Map(JSON.parse(localStorage.getItem('productIdMapQuantity')))
+            newExistingProcuctIdMapQuantity.set(parseInt(productId), newValue)
+            localStorage.setItem('productIdMapQuantity', JSON.stringify(Array.from(newExistingProcuctIdMapQuantity)))
         }
     }
 }
