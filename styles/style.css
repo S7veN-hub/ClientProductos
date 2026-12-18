@@ -35,14 +35,13 @@
     padding: 20px;
 }
 
-.nav_menu_container li.menu_item_container {
+.nav_menu_container li.menu_item_container a {
     transition: background-color .4s ease;
     border-radius: 50%;
     padding: 8px;
-    margin: 12px;
 }
 
-.menu_item_container:hover {
+.menu_item_container a:hover {
     background-color: var(--color-green-card);
 }
 
@@ -253,19 +252,11 @@ span.card_header {
     color: var(--color-green-kind-dark);
 }
 
-span.card_info {
-
-}
-
 .nav_pagination {
     display: flex;
     justify-content: center;
     align-items: center;
     font-weight: 300;
-}
-
-.nav_pagination_list {
-
 }
 
 .nav_pagination_item {
