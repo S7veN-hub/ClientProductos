@@ -82,6 +82,7 @@ function printProductsInCart(products) {
                 </div>
                 <div class="card_shopping_cart_item card_shopping_cart_item_body">
                     <p>${product.name}</p>
+                    <p>${product.price}${config.currencyMap.get(product.currency)}</p>
                 </div>
                 <div class="card_shopping_cart_item card_shopping_cart_item_counter">
                     <div class="item_counter_container">

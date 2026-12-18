@@ -252,6 +252,47 @@ span.card_header {
     color: var(--color-green-kind-dark);
 }
 
+.total_result_container {
+    padding: 20px 0 0 0;
+}
+
+.total_result_container h1{
+    color: var(--color-green-kind-dark);
+    font-size: 40px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif
+}
+
+.total_result_container .total_value_container {
+    color: var(--color-green-dark);
+    font-size: 30px;
+}
+
+.total_result_container .button_pay_container_disable {
+    margin: 40px 0 0 0;
+    font-size: 30px;
+    color: var(--color-white);
+    background-color: var(--color-grey);
+    text-align: center;
+    padding: 10px 50px;
+    border-radius: 20px;
+}
+
+.total_result_container .button_pay_container {
+    margin: 40px 0 0 0;
+    font-size: 30px;
+    color: var(--color-white);
+    background-color: var(--color-green-kind-dark);
+    text-align: center;
+    cursor: pointer;
+    padding: 10px 50px;
+    border-radius: 20px;
+}
+
+.total_result_container .button_pay_container:hover {
+    color: var(--color-white);
+    background-color: var(--color-green-dark);
+}
+
 .nav_pagination {
     display: flex;
     justify-content: center;
