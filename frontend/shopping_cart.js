@@ -63,7 +63,7 @@ async function getProductsForCart() {
             printProductsInCart(data.data)
         }
     } else {
-        let innerHTML = 'There are no products in the cart'
+        let innerHTML = 'There are no products in the cart.'
         let cardShoppingCartContainer = document.querySelector('.cards_shopping_cart_section')
         cardShoppingCartContainer.innerHTML = innerHTML
         let totalResultContainer = document.querySelector('.total_result_container')
@@ -78,7 +78,7 @@ function printProductsInCart(products) {
     let totalResultContainer = document.querySelector('.total_result_container')
     let currency = ''
     if (cardShoppingCartContainer && products) {
-        innerHTML = products.length === 0 ? 'There are no products in the cart' : ''
+        innerHTML = products.length === 0 ? 'There are no products in the cart.' : ''
         for (const product of products) {
             let auxQuantity = checkingQuantityValueCardInMapStorage(product.product_id)
             innerHTML += `
@@ -110,6 +110,7 @@ function printProductsInCart(products) {
             <h1>Total:</h1>
             <p class="total_value_container"><span class="value">${totalPrice}</span><span class="currency">${currency}</span></p>
             <div class="button_pay_container_disable">Pay</div>
+            <p>To pay, please, log in.<p>
         `
         totalResultContainer.innerHTML = innerHTML
     } else {
@@ -193,11 +194,11 @@ function calculatingTotalPrice(productList) {
             if (productIdMapQuantity.get(product.product_id)) {
                 auxPrice = product.price
                 auxQuantity = productIdMapQuantity.get(product.product_id)
-                totalPrice += auxPrice * auxQuantity
+                totalPrice += parseFloat(auxPrice) * parseInt(auxQuantity)
             }
         }
     }
-    return totalPrice
+    return totalPrice.toFixed(2)
 }
 
 export default { addingProductToCart, removeProductFromCart, getProductsForCart }

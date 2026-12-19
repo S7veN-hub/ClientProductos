@@ -268,7 +268,7 @@ span.card_header {
 }
 
 .total_result_container .button_pay_container_disable {
-    margin: 40px 0 0 0;
+    margin: 40px 0 20px 0;
     font-size: 30px;
     color: var(--color-white);
     background-color: var(--color-grey);
@@ -278,7 +278,7 @@ span.card_header {
 }
 
 .total_result_container .button_pay_container {
-    margin: 40px 0 0 0;
+    margin: 40px 0 20px 0;
     font-size: 30px;
     color: var(--color-white);
     background-color: var(--color-green-kind-dark);
