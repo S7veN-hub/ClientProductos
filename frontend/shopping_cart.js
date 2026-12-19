@@ -109,7 +109,7 @@ function printProductsInCart(products) {
         innerHTML = `
             <h1>Total:</h1>
             <p class="total_value_container"><span class="value">${totalPrice}</span><span class="currency">${currency}</span></p>
-            <div class="button_pay_container_disable">Pay</div>
+            <div class="button_pay_container_disabled"><a href="javascript:void(0)">Pay</a></div>
             <p>To pay, please, log in.<p>
         `
         totalResultContainer.innerHTML = innerHTML
