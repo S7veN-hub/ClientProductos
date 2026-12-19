@@ -3,13 +3,13 @@ import config from "./config.js"
 let productIdListToAddCart = JSON.parse(localStorage.getItem('productIdListToAddCart')) || []
 
 document.addEventListener('click', event => {
-    if (event.target.matches('.item_counter_button')) {
-        let itemCounterContainer = event.target.parentElement
+    if (event.target.matches('.item_counter_button a')) {
+        let itemCounterContainer = event.target.parentElement.parentElement
         let action = event.target.dataset.action
         let productId = event.target.dataset.productId
         let price = event.target.dataset.productPrice
         updatingQuantityValueCard(itemCounterContainer, action, productId, price)
-    } else if (event.target.matches('#item_counter_button_delete')) {
+    } else if (event.target.matches('#item_counter_button_delete a')) {
         removeProductFromProductStorageForCart(event.target.dataset.productId)
     }
 })
@@ -92,10 +92,10 @@ function printProductsInCart(products) {
                 </div>
                 <div class="card_shopping_cart_item card_shopping_cart_item_counter">
                     <div class="item_counter_container">
-                        <div class="item_counter_button" data-product-id="${product.product_id}" data-product-price="${product.price}" data-action="decrease-quantity" id="item_counter_button_minus">-</div>
+                        <div class="item_counter_button" id="item_counter_button_minus"><a href="javascript:void(0)" data-product-id="${product.product_id}" data-product-price="${product.price}" data-action="decrease-quantity">-</a></div>
                         <div class="item_counter_value" id="item_counter_value">${auxQuantity}</div>
-                        <div class="item_counter_button" data-product-id="${product.product_id}" data-product-price="${product.price}" data-action="increase-quantity" id="item_counter_button_plus">+</div>
-                        <div class="item_counter_button_delete" data-product-id="${product.product_id}" id="item_counter_button_delete">Delete</div>
+                        <div class="item_counter_button" id="item_counter_button_plus"><a href="javascript:void(0)" data-product-id="${product.product_id}" data-product-price="${product.price}" data-action="increase-quantity">+</a></div>
+                        <div class="item_counter_button_delete" id="item_counter_button_delete"><a href="javascript:void(0)" data-product-id="${product.product_id}">Delete</a></div>
                     </div>
                 </div>
             </div>

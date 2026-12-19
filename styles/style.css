@@ -167,6 +167,7 @@
     flex-flow: column wrap;
     justify-content: flex-start;
     width: 60vw;
+    margin: 0 0 30px 0;
 }
 
 .card_shopping_cart_container {
@@ -210,17 +211,20 @@
     justify-content: space-between;
 }
 
-.item_counter_container .item_counter_button {
+.item_counter_container .item_counter_button a {
+    display: block;
+    text-decoration: none;
     text-align: center;
     font-size: x-large;
     width: 30px;
     border-radius: 5px;
+    color: var(--color-green-dark);
     background-color: var(--color-green-cream);
     font-weight: bolder;
     cursor: pointer;
 }
 
-.item_counter_container .item_counter_button:hover {
+.item_counter_container .item_counter_button a:hover {
     background-color: var(--color-green-kind-dark);
     color: var(--color-white);
 }
@@ -231,18 +235,22 @@
     border-radius: 5px;
 }
 
-.item_counter_container .item_counter_button_delete {
+.item_counter_container .item_counter_button_delete a {
+    display: block;
+    text-decoration: none;
     text-align: center;
     align-content: center;
     font-size: large;
     width: 80px;
     margin: 0 0 0 40px;
     border-radius: 5px;
+    padding: 5px;
     background-color: var(--color-green-cream);
+    color: var(--color-green-dark);
     cursor: pointer;
 }
 
-.item_counter_container .item_counter_button_delete:hover {
+.item_counter_container .item_counter_button_delete a:hover {
     background-color: var(--color-red-warning);
     color: var(--color-white);
 }
