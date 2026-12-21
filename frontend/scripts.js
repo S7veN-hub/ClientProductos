@@ -372,7 +372,7 @@ function printHistoryProducts(products) {
     let innerHTML = ''
     let cardContainer = document.querySelector('#main_card_section_container_history')
     if (cardContainer && products) {
-        innerHTML = products.length === 0 ? "You don't have any products to show" : ""
+        innerHTML = products.length === 0 ? `<p class="no_purchase_history_message">You don't have any products to show</p>` : ""
         for (const product of products) {
             innerHTML += `
             <div class="card_container">
@@ -391,6 +391,9 @@ function printHistoryProducts(products) {
             </div>
             `
         }
+        cardContainer.innerHTML = innerHTML
+    } else {
+        innerHTML = `<p class="no_purchase_history_message">To see your purchase history, please, log in.</p>`
         cardContainer.innerHTML = innerHTML
     }
 }
@@ -503,3 +506,5 @@ function validateLoginForm() {
         formLoginButton.className = 'login_button_disabled'
     }
 }
+
+export default { checkUserLoginIcon }

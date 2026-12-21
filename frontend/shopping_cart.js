@@ -1,4 +1,5 @@
 import config from "./config.js"
+import main_script from "./scripts.js"
 
 let productIdListToAddCart = JSON.parse(localStorage.getItem('productIdListToAddCart')) || []
 
@@ -72,7 +73,7 @@ async function getProductsForCart() {
     }
 }
 
-function printProductsInCart(products) {
+async function printProductsInCart(products) {
     let innerHTML = ''
     let cardShoppingCartContainer = document.querySelector('.cards_shopping_cart_section')
     let totalResultContainer = document.querySelector('.total_result_container')
@@ -105,14 +106,27 @@ function printProductsInCart(products) {
         cardShoppingCartContainer.innerHTML = innerHTML
     }
     if (totalResultContainer && products && products.length > 0) {
+        const userData = await main_script.checkUserLoginIcon()
         let totalPrice = calculatingTotalPrice(products)
-        innerHTML = `
-            <h1>Total:</h1>
-            <p class="total_value_container"><span class="value">${totalPrice}</span><span class="currency">${currency}</span></p>
-            <div class="button_pay_container_disabled"><a href="javascript:void(0)">Pay</a></div>
-            <p>To pay, please, log in.<p>
-        `
-        totalResultContainer.innerHTML = innerHTML
+        if (userData.isSuccess === true) {
+            innerHTML = `
+                <h1>Total:</h1>
+                <p class="total_value_container"><span class="value">${totalPrice}</span><span class="currency">${currency}</span></p>
+                <div class="button_pay_container"><a href="javascript:void(0)">Pay</a></div>
+            `
+            totalResultContainer.innerHTML = innerHTML
+        } else if (userData.isSuccess === false) {
+            innerHTML = `
+                <h1>Total:</h1>
+                <p class="total_value_container"><span class="value">${totalPrice}</span><span class="currency">${currency}</span></p>
+                <div class="button_pay_container_disabled"><a href="javascript:void(0)">Pay</a></div>
+                <p>To pay, please, log in.<p>
+            `
+            totalResultContainer.innerHTML = innerHTML
+        } else {
+            innerHTML = ''
+            totalResultContainer.innerHTML = innerHTML
+        }
     } else {
         innerHTML = ''
         totalResultContainer.innerHTML = innerHTML
