@@ -12,6 +12,8 @@ document.addEventListener('click', event => {
         updatingQuantityValueCard(itemCounterContainer, action, productId, price)
     } else if (event.target.matches('#item_counter_button_delete a')) {
         removeProductFromProductStorageForCart(event.target.dataset.productId)
+    } else if (event.target.matches('.button_pay_container a')) {
+        alert('A checkout comes in the next update, be patient ;=D')
     }
 })
 
