@@ -1,6 +1,6 @@
 const config = {
-    apiUrl: 'https://cv-3af0294de2ef.fra.prisma.build',
-    pageURL: 'https://s7ven-hub.github.io/ClientProductos/',
+    apiUrl: 'http://localhost:3000',
+    pageURL: 'http://localhost:5501',
     currencyMap: new Map([
         ['USD', '$'],
         ['EUR', '€'],
